@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instituto de Estudios Superiores Argentino</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">Instituto de Estudios Superiores Argentino</div>
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active">Inicio</a></li>
+          <li><a href="#cargar-alumno" class="nav-link">Cargar Alumno</a></li>
+          <li>
+            <a href="#listado-alumnos" class="nav-link">Listado de Alumnos</a>
+          </li>
+          <li><a href="#historia" class="nav-link">Historia</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+      <div class="container">
+        <h1>Bienvenido al Instituto de Estudios Superiores Argentino</h1>
+
+        <!-- Weather Widget -->
+        <div class="weather-container">
+          <div class="weather-widget">
+            <h2>Clima Actual</h2>
+            <div class="weather-search">
+              <input
+                type="text"
+                id="citySearch"
+                placeholder="Buscar ciudad..."
+                class="input-field"
+              />
+              <button id="searchBtn" class="btn btn-primary">Buscar</button>
+            </div>
+            <div id="weatherDisplay" class="weather-display">
+              <div class="loading">Cargando clima...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cargar Alumno Section -->
+    <section id="cargar-alumno" class="section">
+      <div class="container">
+        <h1>Cargar Nuevo Alumno</h1>
+        <div class="form-container">
+          <form id="alumnoForm">
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input
+                type="text"
+                id="nombre"
+                name="name"
+                class="input-field"
+                required
+              />
+              <span class="error-message" id="nombre-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="apellido">Apellido *</label>
+              <input
+                type="text"
+                id="apellido"
+                name="lastName"
+                class="input-field"
+                required
+              />
+              <span class="error-message" id="apellido-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="input-field"
+                required
+              />
+              <span class="error-message" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="dni">DNI *</label>
+              <input
+                type="text"
+                id="dni"
+                name="dni"
+                class="input-field"
+                required
+              />
+              <span class="error-message" id="dni-error"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Guardar Alumno
+              </button>
+              <button type="reset" class="btn btn-secondary">Limpiar</button>
+            </div>
+
+            <div id="formMessage" class="message"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listado de Alumnos Section -->
+    <section id="listado-alumnos" class="section">
+      <div class="container">
+        <h1>Listado de Alumnos</h1>
+
+        <div class="controls">
+          <button id="refreshBtn" class="btn btn-primary">
+            Actualizar Lista
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table id="alumnosTable">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>DNI</th>
+                <th>Fecha de Creación</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="alumnosTableBody">
+              <tr>
+                <td colspan="6" class="loading">Cargando alumnos...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historia Section -->
+    <section id="historia" class="section">
+      <div class="container">
+        <h1>Historia del Instituto de Estudios Superiores Argentino</h1>
+
+        <div class="historia-content">
+          <div class="historia-text">
+            <h2>Nuestros Orígenes</h2>
+            <p>
+              El Instituto de Estudios Superiores Argentino fue fundado en 1985
+              con la misión de brindar educación de excelencia a los jóvenes de
+              nuestra comunidad. Desde sus inicios, nuestra institución se ha
+              caracterizado por su compromiso con la calidad educativa y el
+              desarrollo integral de nuestros estudiantes.
+            </p>
+
+            <h2>Crecimiento y Expansión</h2>
+            <p>
+              A lo largo de los años, hemos crecido desde un pequeño
+              establecimiento con apenas 50 alumnos hasta convertirnos en una de
+              las instituciones más prestigiosas de la región, con más de 1,200
+              estudiantes y un cuerpo docente altamente calificado.
+            </p>
+
+            <div class="historia-image">
+              <div class="image-placeholder">
+                <svg width="100%" height="300" viewBox="0 0 800 300">
+                  <rect width="800" height="300" fill="#e0e0e0" />
+                  <text
+                    x="50%"
+                    y="50%"
+                    text-anchor="middle"
+                    fill="#666"
+                    font-size="24"
+                  >
+                    Edificio Histórico del Instituto
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <h2>Nuestra Misión</h2>
+            <p>
+              Nos dedicamos a formar profesionales íntegros, con sólidos
+              conocimientos académicos y valores éticos que les permitan
+              enfrentar los desafíos del mundo actual. Nuestra metodología de
+              enseñanza combina la tradición educativa con las más modernas
+              técnicas pedagógicas.
+            </p>
+
+            <h2>Reconocimientos</h2>
+            <p>
+              A lo largo de nuestra trayectoria, hemos recibido múltiples
+              reconocimientos por nuestra excelencia académica, incluyendo
+              certificaciones de calidad educativa y premios a la innovación
+              pedagógica. Nuestros egresados se destacan en diversas áreas
+              profesionales tanto a nivel nacional como internacional.
+            </p>
+
+            <div class="historia-image">
+              <div class="image-placeholder">
+                <svg width="100%" height="300" viewBox="0 0 800 300">
+                  <rect width="800" height="300" fill="#e0e0e0" />
+                  <text
+                    x="50%"
+                    y="50%"
+                    text-anchor="middle"
+                    fill="#666"
+                    font-size="24"
+                  >
+                    Estudiantes del Instituto
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <h2>Mirando hacia el Futuro</h2>
+            <p>
+              Continuamos trabajando para mejorar nuestras instalaciones y
+              programas académicos, manteniéndonos a la vanguardia de la
+              educación superior. Nuestro compromiso es seguir formando
+              generaciones de profesionales que contribuyan al desarrollo de
+              nuestra sociedad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Editar Alumno</h2>
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+
+          <div class="form-group">
+            <label for="editNombre">Nombre *</label>
+            <input
+              type="text"
+              id="editNombre"
+              name="name"
+              class="input-field"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="editApellido">Apellido *</label>
+            <input
+              type="text"
+              id="editApellido"
+              name="lastName"
+              class="input-field"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="editEmail">Email *</label>
+            <input
+              type="email"
+              id="editEmail"
+              name="email"
+              class="input-field"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="editDni">DNI *</label>
+            <input
+              type="text"
+              id="editDni"
+              name="dni"
+              class="input-field"
+              required
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              Guardar Cambios
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancelEdit">
+              Cancelar
+            </button>
+          </div>
+
+          <div id="editMessage" class="message"></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
